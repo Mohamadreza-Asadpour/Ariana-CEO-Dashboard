@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="turquoise">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>مرکز فرماندهی مدیرعامل | هلدینگ آریانا</title>
+    <link
+      rel="canonical"
+      href="https://mmd-ai.com/projects/ceo-dashboard/index.html"
+    />
+    <meta
+      name="description"
+      content="نمونه‌کار طراحی و توسعه توسط محمدرضا اسدپور: مرکز فرماندهی مدیرعامل، داشبورد یکپارچه برای رصد زنده درآمد، سفارش‌ها، نرخ بازار و شاخص‌های کلیدی کسب‌وکار."
+    />
+    <meta name="author" content="Mohammadreza Asadpour" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="مرکز فرماندهی مدیرعامل | هلدینگ آریانا" />
+    <meta
+      property="og:description"
+      content="نمونه‌کار طراحی و توسعه توسط محمدرضا اسدپور: مرکز فرماندهی مدیرعامل، داشبورد یکپارچه برای رصد زنده درآمد، سفارش‌ها، نرخ بازار و شاخص‌های کلیدی کسب‌وکار."
+    />
+    <meta
+      property="og:url"
+      content="https://mmd-ai.com/projects/ceo-dashboard/index.html"
+    />
+    <meta
+      property="og:image"
+      content="https://mmd-ai.com/assets/images/dashbord.webp"
+    />
+    <meta property="og:site_name" content="Mohammadreza Asadpour" />
+    <meta name="theme-color" content="#050c20" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem("ariana.settings.v1") || "{}");
+        var r = document.documentElement;
+        if (s.theme) r.setAttribute("data-theme", s.theme);
+        if (s.accent) r.setAttribute("data-accent", s.accent);
+        var fs = [0.9, 1, 1.1, 1.22][s.fontSize == null ? 1 : s.fontSize] || 1;
+        r.style.setProperty("--fs-scale", fs);
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300..900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="mmd-home-badge" href="../../index-fa.html" title="بازگشت به وب‌سایت محمدرضا اسدپور"
+      ><span aria-hidden="true">&rarr;</span><span>Home</span></a
+    >
+    <h1 class="sr-only">مرکز فرماندهی مدیرعامل هلدینگ آریانا — نمونه‌کار محمدرضا اسدپور</h1>
+    <div class="backdrop" id="backdrop"></div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- آیکون ها اینجان، با <use href="#i-..."> صدا زده میشن -->
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+        <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+        <symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+        <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+        <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+        <symbol id="i-dollar" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="shell">
+      <!-- منوی کناری -->
+      <aside class="sidebar" id="sidebar" aria-label="منوی اصلی">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="9" y="9" width="22" height="22" rx="2.5" />
+              <rect x="9" y="9" width="22" height="22" rx="2.5" transform="rotate(45 20 20)" />
+              <circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="brand-text"><b>هلدینگ آریانا</b><span>مرکز فرماندهی مدیرعامل</span></div>
+        </div>
+
+        <div class="nav-label">نمای کلی</div>
+        <a class="nav-item active" data-page="dashboard" href="#dashboard" title="داشبورد"><svg class="icon"><use href="#i-grid"/></svg><span class="lbl">داشبورد</span></a>
+        <a class="nav-item" data-page="market" href="#market" title="بازار زنده"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">بازار زنده</span></a>
+        <a class="nav-item" data-page="sales" href="#sales" title="فروش"><svg class="icon"><use href="#i-trend"/></svg><span class="lbl">فروش</span></a>
+        <a class="nav-item" data-page="teams" href="#teams" title="عملکرد تیم‌ها"><svg class="icon"><use href="#i-users"/></svg><span class="lbl">عملکرد تیم‌ها</span></a>
+
+        <div class="nav-label">عملیات</div>
+        <a class="nav-item" data-page="projects" href="#projects" title="پروژه‌ها"><svg class="icon"><use href="#i-brief"/></svg><span class="lbl">پروژه‌ها</span><span class="badge num" id="projBadge">۷</span></a>
+        <a class="nav-item" data-page="clients" href="#clients" title="مشتریان جدید"><svg class="icon"><use href="#i-userplus"/></svg><span class="lbl">مشتریان جدید</span></a>
+
+        <div class="nav-label">مدیریت</div>
+        <a class="nav-item" data-page="reports" href="#reports" title="گزارش‌های مالی"><svg class="icon"><use href="#i-bars"/></svg><span class="lbl">گزارش‌های مالی</span></a>
+        <a class="nav-item" data-page="settings" href="#settings" title="تنظیمات"><svg class="icon"><use href="#i-cog"/></svg><span class="lbl">تنظیمات</span></a>
+
+        <div class="sidebar-foot">
+          <div class="sys-status" title="وضعیت سیستم"><i class="live-dot"></i><span>سیستم آنلاین · <b class="num" id="sysUpdated">—</b></span></div>
+          <button class="mini-profile" id="miniProfileBtn" type="button">
+            <div class="avatar" id="sidebarAvatar">مر</div>
+            <div><b id="sidebarName">مهندس رضایی</b><span id="sidebarRole">مدیرعامل</span></div>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <!-- نوار بالا -->
+        <header class="topbar">
+          <div class="top-title">
+            <div class="page-title" id="pageTitle">داشبورد مدیریتی</div>
+            <div class="page-sub" id="pageSub">—</div>
+          </div>
+          <div class="top-spacer"></div>
+          <div class="search-box desk" id="desktopSearchWrap">
+            <svg class="icon" style="width:17px;height:17px"><use href="#i-search"/></svg>
+            <input type="text" id="desktopSearchInput" placeholder="جستجو در پروژه‌ها، مشتریان، بازار…" autocomplete="off" aria-label="جستجو" />
+            <span class="kbd">Ctrl K</span>
+            <div class="desktop-results" id="desktopResults"></div>
+          </div>
+          <div class="clock-pill" title="ساعت تهران"><i class="live-dot"></i><span>تهران</span><b class="num" id="clockTime">—</b></div>
+          <div class="topbar-actions">
+            <button class="icon-btn mobile-only tappable" id="mobileSearchBtn" aria-label="جستجو" type="button"><svg class="icon"><use href="#i-search"/></svg></button>
+            <button class="icon-btn tappable" id="quickTheme" aria-label="تغییر حالت شب و روز" type="button"><svg class="icon" id="quickThemeIcon"><use href="#i-sun"/></svg></button>
+            <button class="icon-btn tappable" id="notifBtn" aria-label="اعلان‌ها" aria-haspopup="true" type="button"><svg class="icon"><use href="#i-bell"/></svg><span class="count num" id="notifCount">۳</span></button>
+          </div>
+        </header>
+
+        <!-- محتوای صفحه ها -->
+        <main class="content" id="content">
+          <section class="page active" data-page="dashboard">
+            <section class="hero" aria-label="درآمد زنده امروز">
+              <svg class="hero-lattice" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="lat" width="64" height="64" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke="currentColor" stroke-width="1">
+                      <rect x="14" y="14" width="36" height="36" />
+                      <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" />
+                      <circle cx="32" cy="32" r="7" />
+                      <path d="M57.5 32H64M0 32H6.5M32 0V6.5M32 57.5V64" />
+                    </g>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#lat)" />
+              </svg>
+
+              <div class="hero-main">
+                <div class="hero-top">
+                  <div>
+                    <p class="hero-greet" id="heroGreet">—</p>
+                    <h2 class="hero-label">درآمد امروز <span class="live-pill"><i class="live-dot"></i>زنده</span></h2>
+                  </div>
+                  <div id="heroDelta"></div>
+                </div>
+                <div class="hero-figure">
+                  <span class="hero-num num" id="heroRev" aria-live="off">۰</span>
+                  <span class="hero-unit">میلیون تومان</span>
+                </div>
+                <p class="hero-fx num" id="heroFx"></p>
+                <div class="hero-chart"><canvas id="heroChart" aria-label="نمودار تجمعی درآمد امروز در مقایسه با دیروز" role="img"></canvas></div>
+                <div class="legend"><span><i style="background:var(--accent)"></i>امروز</span><span><i style="background:rgba(255,255,255,.4)"></i>دیروز</span><span>مقیاس: میلیارد تومان، ساعت تهران</span></div>
+              </div>
+
+              <div class="hero-side">
+                <div class="goal">
+                  <div class="ring" role="img" aria-label="درصد تحقق هدف روزانه">
+                    <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52" /><circle class="val" id="ringVal" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" /></svg>
+                    <div class="ring-c"><div><span class="num" id="ringPct">۰٪</span><small>تحقق هدف</small></div></div>
+                  </div>
+                  <div class="goal-list num">
+                    <div><span>هدف امروز</span><b id="goalTarget">—</b></div>
+                    <div><span>تا هدف مانده</span><b id="goalLeft">—</b></div>
+                    <div><span>پیش‌بینی پایان روز</span><b id="goalForecast">—</b></div>
+                  </div>
+                </div>
+                <div class="hero-rates">
+                  <div class="hero-rates-title"><span>نرخ لحظه‌ای بازار</span><a href="#market" data-go="market" style="color:var(--accent)">همه نرخ‌ها</a></div>
+                  <div id="heroRates"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="ribbon" id="kpiRibbon" aria-label="شاخص‌های کلیدی"></section>
+
+            <div class="bento">
+              <section class="panel b-fin">
+                <div class="panel-head">
+                  <div class="panel-title">روند مالی ۶ ماه اخیر<span class="panel-sub" id="finSub">—</span></div>
+                  <div class="seg-ctrl" id="finChips" role="group" aria-label="انتخاب شاخص">
+                    <button class="seg-btn active" data-metric="revenue" type="button">درآمد</button>
+                    <button class="seg-btn" data-metric="cost" type="button">هزینه</button>
+                    <button class="seg-btn" data-metric="profit" type="button">سود خالص</button>
+                  </div>
+                </div>
+                <div class="chart-box"><canvas id="finChart" role="img" aria-label="نمودار روند مالی شش ماه اخیر"></canvas></div>
+                <div class="stats3 num" id="finStats"></div>
+              </section>
+
+              <section class="panel b-feed">
+                <div class="panel-head">
+                  <div class="panel-title">جریان زنده<span class="panel-sub">سفارش‌ها و رویدادهای همین لحظه</span></div>
+                  <span class="live-pill"><i class="live-dot"></i>زنده</span>
+                </div>
+                <ul class="feed-list" id="feedList" aria-live="polite"></ul>
+              </section>
+
+              <section class="panel b-subs">
+                <div class="panel-head">
+                  <div class="panel-title">شرکت‌های زیرمجموعه<span class="panel-sub" id="subsSub">—</span></div>
+                </div>
+                <div class="share-bar" id="shareBar" aria-hidden="true"></div>
+                <div id="subsList"></div>
+              </section>
+
+              <section class="panel b-proj">
+                <div class="panel-head">
+                  <div class="panel-title">پروژه‌های نیازمند توجه<span class="panel-sub">روی هر ردیف بزنید تا جزئیات را ببینید</span></div>
+                  <a class="btn" href="#projects" data-go="projects">همه پروژه‌ها</a>
+                </div>
+                <div class="tbl-wrap">
+                  <table class="stack">
+                    <thead><tr><th>پروژه</th><th>وضعیت</th><th>پیشرفت</th><th>موعد</th></tr></thead>
+                    <tbody id="projectsTable"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel b-clients" style="grid-column: span 12">
+                <div class="panel-head">
+                  <div class="panel-title">مشتریان تازه<span class="panel-sub">آخرین قراردادهای ثبت‌شده</span></div>
+                  <a class="btn" href="#clients" data-go="clients">مشاهده همه</a>
+                </div>
+                <div class="clients-grid" id="clientsGrid"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" data-page="market">
+            <div class="mkt-grid">
+              <section class="panel">
+                <div class="panel-head">
+                  <div class="panel-title">نرخ ارز، طلا و سکه<span class="panel-sub">بازار آزاد تهران — به تومان · آخرین تغییر <b class="num" id="mktUpdated">—</b></span></div>
+                  <span class="live-pill"><i class="live-dot"></i>زنده</span>
+                </div>
+                <div class="tbl-wrap">
+                  <table class="stack">
+                    <thead><tr><th>دارایی</th><th>قیمت (تومان)</th><th>تغییر نسبت به دیروز</th><th>بیشترین / کمترین امروز</th><th>روند امروز</th></tr></thead>
+                    <tbody id="mktBody"></tbody>
+                  </table>
+                </div>
+                <p class="note">نرخ‌های مرجع بر اساس بازار آزاد روز ۱۴ مهر ۱۴۰۵ تنظیم شده‌اند و نوسان لحظه‌ای بعد از آن در همین صفحه شبیه‌سازی می‌شود (هر نماد در فاصله‌های تصادفی چند ده‌ثانیه‌ای تا چند دقیقه‌ای). برای اتصال به منبع زنده، فقط تابع <code>tickMarket</code> باید با یک API جایگزین شود.</p>
+              </section>
+
+              <div class="mkt-side">
+                <section class="panel">
+                  <div class="panel-head"><div class="panel-title">ماشین‌حساب ارز<span class="panel-sub">با نرخ لحظه‌ای بازار</span></div></div>
+                  <div class="seg-ctrl" id="convDir" role="group" aria-label="جهت تبدیل" style="margin-bottom:14px">
+                    <button class="seg-btn active" data-dir="toFx" type="button">تومان به ارز</button>
+                    <button class="seg-btn" data-dir="toToman" type="button">ارز به تومان</button>
+                  </div>
+                  <div class="profile-form">
+                    <div class="field"><label for="convAmt">مبلغ</label><input id="convAmt" inputmode="decimal" value="100000000" autocomplete="off" /></div>
+                    <div class="field"><label for="convCur">ارز</label>
+                      <select id="convCur"><option value="usd">دلار آمریکا</option><option value="eur">یورو</option><option value="gbp">پوند انگلیس</option><option value="aed">درهم امارات</option><option value="usdt">تتر</option></select>
+                    </div>
+                  </div>
+                  <div class="conv-out" aria-live="polite"><b class="num" id="convOut">—</b><span id="convRate">—</span></div>
+                </section>
+                <section class="panel">
+                  <div class="panel-head"><div class="panel-title">ذخایر ارزی و طلای هلدینگ<span class="panel-sub">ارزش‌گذاری لحظه‌ای</span></div></div>
+                  <div id="reserves"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" data-page="sales">
+            <section class="ribbon r4" id="salesRibbon"></section>
+            <div class="bento">
+              <section class="panel" style="grid-column: span 12">
+                <div class="panel-head"><div class="panel-title">سفارش‌ها به تفکیک ماه<span class="panel-sub" id="salesSub">—</span></div></div>
+                <div class="chart-box"><canvas id="salesBar" role="img" aria-label="نمودار تعداد سفارش‌ها در شش ماه اخیر"></canvas></div>
+              </section>
+              <section class="panel" style="grid-column: span 12">
+                <div class="panel-head">
+                  <div class="panel-title">سفارش‌ها ساعت به ساعت — امروز<span class="panel-sub">ساعت‌های آینده بر اساس الگوی معمول روز هفته پیش‌بینی شده‌اند</span></div>
+                  <div class="legend"><span><i style="background:var(--accent)"></i>ثبت‌شده</span><span><i style="background:var(--c2)"></i>ساعت جاری</span><span><i style="background:color-mix(in srgb,var(--accent) 25%,transparent)"></i>پیش‌بینی</span></div>
+                </div>
+                <div class="chart-box sm"><canvas id="salesHour" role="img" aria-label="نمودار سفارش‌های ساعتی امروز"></canvas></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" data-page="teams">
+            <div class="team-grid">
+              <section class="panel">
+                <div class="panel-head"><div class="panel-title">امتیاز عملکرد تیم‌ها<span class="panel-sub" id="teamsSub">از ۱۰۰</span></div></div>
+                <div class="chart-box"><canvas id="teamsChart" role="img" aria-label="نمودار امتیاز عملکرد تیم‌ها"></canvas></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head"><div class="panel-title">جزئیات تیم‌ها<span class="panel-sub">تغییر نسبت به ماه قبل</span></div></div>
+                <div id="teamsDetail"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" data-page="projects">
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">همه پروژه‌ها<span class="panel-sub" id="projSub">روی هر ردیف بزنید تا جزئیات را ببینید</span></div></div>
+              <div class="tbl-wrap">
+                <table class="stack">
+                  <thead><tr><th>پروژه</th><th>وضعیت</th><th>پیشرفت</th><th>موعد</th></tr></thead>
+                  <tbody id="projectsTableFull"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" data-page="clients">
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">مشتریان جدید<span class="panel-sub" id="clientsSub">—</span></div></div>
+              <div class="clients-grid" id="clientsGridFull"></div>
+            </section>
+          </section>
+
+          <section class="page" data-page="reports">
+            <div class="bento">
+              <section class="panel" style="grid-column: span 12">
+                <div class="panel-head">
+                  <div class="panel-title">گزارش جامع مالی<span class="panel-sub" id="repSub">—</span></div>
+                  <button class="btn primary" id="exportBtn" type="button"><svg class="icon"><use href="#i-download"/></svg>خروجی CSV</button>
+                </div>
+                <div class="chart-box"><canvas id="reportChart" role="img" aria-label="نمودار هزینه و سود خالص به تفکیک ماه"></canvas></div>
+                <div class="legend" style="margin-top:12px"><span><i style="background:var(--c4)"></i>هزینه</span><span><i style="background:var(--accent)"></i>سود خالص</span><span>مجموع هر ستون برابر با درآمد همان ماه است</span></div>
+              </section>
+              <section class="panel" style="grid-column: span 12">
+                <div class="panel-head"><div class="panel-title">جدول ماهانه<span class="panel-sub">ارقام به میلیارد تومان</span></div></div>
+                <div class="tbl-wrap">
+                  <table class="stack">
+                    <thead><tr><th>ماه</th><th>درآمد</th><th>هزینه</th><th>سود خالص</th><th>حاشیه سود</th></tr></thead>
+                    <tbody id="reportBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" data-page="settings">
+            <div class="settings-grid">
+              <section class="panel settings-card">
+                <h3>ظاهر برنامه</h3>
+                <p class="desc">حالت نمایش و رنگ اصلی پنل را شخصی‌سازی کنید.</p>
+                <div class="setting-row block">
+                  <div class="setting-label"><b>حالت نمایش</b><span>روشن یا تیره</span></div>
+                  <div class="theme-row">
+                    <button class="theme-opt" data-mode="light" type="button"><svg class="icon"><use href="#i-sun"/></svg>روشن</button>
+                    <button class="theme-opt" data-mode="dark" type="button"><svg class="icon"><use href="#i-moon"/></svg>تیره</button>
+                  </div>
+                </div>
+                <div class="setting-row block">
+                  <div class="setting-label"><b>رنگ اصلی</b><span>رنگ دکمه‌ها، نمودارها و تأکیدها</span></div>
+                  <div class="accent-row">
+                    <button class="accent-swatch tappable" data-accent="turquoise" style="background:#38d9c8" aria-label="فیروزه‌ای" type="button"></button>
+                    <button class="accent-swatch tappable" data-accent="violet" style="background:#9b8cff" aria-label="ارغوانی" type="button"></button>
+                    <button class="accent-swatch tappable" data-accent="ruby" style="background:#ff6b86" aria-label="یاقوتی" type="button"></button>
+                    <button class="accent-swatch tappable" data-accent="saffron" style="background:#f5b83d" aria-label="زعفرانی" type="button"></button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel settings-card">
+                <h3>نمایش و خوانایی</h3>
+                <p class="desc">اندازه نوشته‌ها و جلوه‌های بصری را تنظیم کنید.</p>
+                <div class="setting-row block">
+                  <div class="setting-label"><b>اندازه فونت</b><span>کوچک تا خیلی بزرگ</span></div>
+                  <div class="fs-row">
+                    <button class="fs-btn tappable" id="fsMinus" aria-label="کوچک‌تر" type="button">−</button>
+                    <span class="fs-preview" id="fsPreview">متوسط</span>
+                    <button class="fs-btn tappable" id="fsPlus" aria-label="بزرگ‌تر" type="button">+</button>
+                  </div>
+                </div>
+                <div class="setting-row"><div class="setting-label"><b>حرکت و انیمیشن</b><span>جلوه‌های بصری و نمایش تغییر قیمت‌ها</span></div><button class="switch tappable" role="switch" id="swAnim" aria-label="حرکت و انیمیشن" type="button"></button></div>
+                <div class="setting-row"><div class="setting-label"><b>ذخیره خودکار تنظیمات</b><span>حفظ تنظیمات بین بازدیدها</span></div><button class="switch tappable" role="switch" id="swAuto" aria-label="ذخیره خودکار" type="button"></button></div>
+              </section>
+
+              <section class="panel settings-card">
+                <h3>اعلان‌ها</h3>
+                <p class="desc">نحوه اطلاع‌رسانی رویدادهای مهم را مدیریت کنید.</p>
+                <div class="setting-row"><div class="setting-label"><b>اعلان ایمیلی</b><span>خلاصه روزانه عملکرد</span></div><button class="switch tappable" role="switch" data-notif="email" aria-label="اعلان ایمیلی" type="button"></button></div>
+                <div class="setting-row"><div class="setting-label"><b>اعلان پیامکی</b><span>هشدارهای فوری مالی</span></div><button class="switch tappable" role="switch" data-notif="sms" aria-label="اعلان پیامکی" type="button"></button></div>
+                <div class="setting-row"><div class="setting-label"><b>اعلان درون‌برنامه‌ای</b><span>نوتیفیکیشن آنی در پنل</span></div><button class="switch tappable" role="switch" data-notif="push" aria-label="اعلان درون‌برنامه‌ای" type="button"></button></div>
+                <div class="setting-row"><div class="setting-label"><b>گزارش هفتگی مدیران</b><span>ارسال هر دوشنبه صبح</span></div><button class="switch tappable" role="switch" data-notif="weekly" aria-label="گزارش هفتگی" type="button"></button></div>
+              </section>
+
+              <section class="panel settings-card">
+                <h3>اطلاعات حساب</h3>
+                <p class="desc">این اطلاعات در نوار کناری و سلام صفحه اصلی نمایش داده می‌شود.</p>
+                <div class="profile-head">
+                  <div class="avatar" id="settingsAvatar">مر</div>
+                  <div><div style="font-weight:800" id="settingsName">—</div><div style="font-size:.8rem;color:var(--muted)" id="settingsRole">—</div></div>
+                </div>
+                <div class="profile-form">
+                  <div class="field"><label for="profName">نام و نام‌خانوادگی</label><input type="text" id="profName" autocomplete="off" /></div>
+                  <div class="field"><label for="profRole">سمت سازمانی</label><input type="text" id="profRole" autocomplete="off" /></div>
+                  <div class="field"><label for="profLang">زبان پنل</label><select id="profLang" disabled><option>فارسی</option></select></div>
+                  <button class="btn primary tappable" id="saveProfileBtn" type="button" style="justify-content:center">ذخیره تغییرات</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="ناوبری سریع">
+      <button class="bn-item tappable active" data-page="dashboard" type="button"><svg class="icon"><use href="#i-grid"/></svg><span>داشبورد</span></button>
+      <button class="bn-item tappable" data-page="market" type="button"><svg class="icon"><use href="#i-activity"/></svg><span>بازار</span></button>
+      <button class="bn-item tappable" data-page="sales" type="button"><svg class="icon"><use href="#i-trend"/></svg><span>فروش</span></button>
+      <button class="bn-item tappable" data-page="projects" type="button"><svg class="icon"><use href="#i-brief"/></svg><span>پروژه‌ها</span></button>
+      <button class="bn-item tappable" id="moreBtn" type="button"><svg class="icon"><use href="#i-dots"/></svg><span>بیشتر</span></button>
+    </nav>
+
+    <div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="بیشتر">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head"><div class="sheet-title">بیشتر</div></div>
+        <div class="sheet-meta">دسترسی سریع به بقیه بخش‌ها</div>
+        <div class="more-grid">
+          <button class="more-item tappable" data-page="teams" type="button"><svg class="icon"><use href="#i-users"/></svg>عملکرد تیم‌ها</button>
+          <button class="more-item tappable" data-page="clients" type="button"><svg class="icon"><use href="#i-userplus"/></svg>مشتریان جدید</button>
+          <button class="more-item tappable" data-page="reports" type="button"><svg class="icon"><use href="#i-bars"/></svg>گزارش‌های مالی</button>
+          <button class="more-item tappable" data-page="settings" type="button"><svg class="icon"><use href="#i-cog"/></svg>تنظیمات</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet" id="projectSheet" role="dialog" aria-modal="true" aria-labelledby="pName">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div class="sheet-title" id="pName">—</div>
+          <button class="icon-btn tappable" id="pClose" aria-label="بستن" type="button" style="width:36px;height:36px"><svg class="icon"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-meta" id="pTeam">—</div>
+        <div class="bar" style="margin:0 0 14px"><i id="pBar" style="width:0%"></i></div>
+        <div class="sheet-row"><span>وضعیت</span><span id="pStatus">—</span></div>
+        <div class="sheet-row"><span>درصد پیشرفت</span><span class="num" id="pProg">—</span></div>
+        <div class="sheet-row"><span>موعد تحویل</span><span id="pDue">—</span></div>
+        <div class="sheet-row"><span>تیم مسئول</span><span id="pTeam2">—</span></div>
+        <div class="sheet-row"><span>سرپرست تیم</span><span id="pLead">—</span></div>
+      </div>
+    </div>
+
+    <div class="pop" id="notifPanel" role="dialog" aria-label="اعلان‌ها">
+      <div class="pop-head"><b>اعلان‌ها</b><button id="markAllReadBtn" type="button">خوانده‌شدن همه</button></div>
+      <div class="pop-body" id="notifList"></div>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="جستجو">
+      <div class="so-top">
+        <button class="icon-btn tappable" id="closeSearchBtn" aria-label="بستن جستجو" type="button"><svg class="icon"><use href="#i-x"/></svg></button>
+        <div class="search-box">
+          <svg class="icon" style="width:17px;height:17px"><use href="#i-search"/></svg>
+          <input type="text" id="mobileSearchInput" placeholder="جستجو در پروژه‌ها، مشتریان، بازار…" autocomplete="off" aria-label="جستجو" />
+        </div>
+      </div>
+      <div class="so-results" id="mobileResults"></div>
+    </div>
+
+    <!-- پیام toast -->
+    <div class="toast" id="toast" role="status"><svg class="icon"><use href="#i-check"/></svg><span id="toastMsg"></span></div>
+    <script src="script.js"></script>
+  </body>
+</html>
